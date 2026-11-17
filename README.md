@@ -38,7 +38,7 @@ Send a photo of a rear/bottom equipment label (and optionally a receipt image/PD
 1. Reads the label / receipt from the photo — manufacturer, model, serial number, hardware revision, power specs — and marks anything blurry, glare-obscured, or cut off as `[Unreadable — verify manually]`. It never guesses serial numbers.
 2. Creates one note per piece of equipment from `references/equipment-note-template.md`, filed under `Home/Equipment/` in your vault. A duplicate unit never overwrites an existing note — it gets a ` (<Last-4-of-Serial>)` or ` (Unit 2)` suffix.
 3. Downloads the User / Service Manual (from the manufacturer's site, when a link can be verified) into `_attachments/equipment/<Manufacturer>-<Model>/` and links it from the note — it never invents a manual URL.
-4. Runs `scripts/verify_and_stage.py` on the attachment folder to check every downloaded PDF starts with valid `%PDF` magic bytes, so a corrupted HTML / 404 download is never linked in Obsidian.
+4. Runs `scripts/verify_and_stage.py` on the attachment folder — it checks every downloaded PDF starts with valid `%PDF` magic bytes, deletes fake HTML / 404 files masquerading as PDFs, and prints a JSON summary of verified files so the agent only links real files in Obsidian.
 5. Pre-seeds Row 1 of the Maintenance & Repair Log with today's date (`Intake`).
 6. Updates the vault's `Home/Equipment/Equipment Inventory.md` from `references/inventory-index-template.md`, under the matching category (`mobile-device`, `computer`, `game-console`, `peripheral`, `accessory`, `music`, `audio`, `miscellaneous`).
 
