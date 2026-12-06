@@ -138,3 +138,16 @@ Anything the photo cannot prove — serial digits hidden by glare, a price you d
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+## Why a skill, not an Obsidian plugin?
+
+- A plugin locks the tool to Obsidian's release cycle, API changes, and permission model. A skill is just a folder of Markdown and one Python script — it works with any agent that reads `SKILL.md`, and nothing breaks when Obsidian updates.
+- No cloud dependency. Photos are read where you run your agent, notes land in your vault, and nothing leaves your machine unless you choose to share it.
+- It stays a tool you own. A plugin is a guest in someone else's app; a skill is a file you can copy, fork, or delete.
+
+## Photographing serial numbers safely
+
+- Your phone camera is fine — the risk isn't the photo, it's where the photo goes. Keep captures local and don't let them auto-upload to a shared cloud album.
+- The skill never invents a serial number. Anything blurry, glare-obscured, or cut off is marked `[Unreadable — verify manually]` or `UNCONFIRMED — needs owner check`.
+- If you share a screenshot of a note publicly, blur or crop the serial number first. The note is built for your private vault, not for posting.
